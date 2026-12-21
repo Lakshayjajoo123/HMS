@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Hotel Orchid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+    background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('images/FeedbackPage.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #b8860b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-links a.active {
+            color: #b8860b;
+        }
+
+        .book-btn {
+            background: #b8860b;
+            color: #fff !important;
+            padding: 10px 18px;
+            border-radius: 4px;
+        }
+        
+        .feedback-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 40px 20px;
+        }
+        
+        
+        .feedback-box {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 650px;
+            width: 100%;
+            padding: 50px 60px;
+        }
+
+        .feedback-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .feedback-header h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .feedback-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b8860b;
+        }
+
+        .rating-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .rating-option {
+            position: relative;
+        }
+
+        .rating-option input {
+            display: none;
+        }
+
+        .rating-option label {
+            display: block;
+            padding: 16px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .rating-option input:checked + label {
+            background: #b8860b;
+            border-color: #b8860b;
+            color: #fff;
+        }
+
+        .rating-option label:hover {
+            border-color: #b8860b;
+        }
+
+        textarea {
+            resize: none;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #b8860b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #9a6f09;
+        }
+
+        .success-message {
+            display: none;
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        .success-message h3 {
+            color: #2e7d32;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            color: #4caf50;
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .feedback-box {
+                padding: 35px 25px;
+            }
+
+            .rating-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Hotel Orchid</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="bookingPage">Booking</a>
+            <a href="feedback.html" class="active">Feedback</a>
+            <a href="bookingPage" class="book-btn">Book Now</a>
+        </nav>
+    </header>
+
+    <div class="feedback-container">
+        <div class="feedback-box">
+            <div class="feedback-header">
+                <h2>We Value Your Feedback</h2>
+                <p>Help us improve your experience at Hotel Orchid</p>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✓</div>
+                <h3>Thank You!</h3>
+                <p>Your feedback has been submitted successfully.</p>
+            </div>
+
+            <form id="feedbackForm" action="feedback" method="post">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Rate Your Experience</label>
+                    <div class="rating-options">
+                        <div class="rating-option">
+                            <input type="radio" name="rating" value="Excellent" id="excellent" required>
+                            <label for="excellent">Excellent</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" name="rating" value="Good" id="good">
+                            <label for="good">Good</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" name="rating" value="Average" id="average">
+                            <label for="average">Average</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" name="rating" value="Poor" id="poor">
+                            <label for="poor">Poor</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Feedback</label>
+                    <textarea name="message" rows="5" placeholder="Tell us about your experience..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            // Remove the next line if you want to actually submit to servlet
+            // e.preventDefault();
+            
+            // Show success message after form submission
+            // Uncomment below if preventing default
+            /*
+            successMessage.classList.add('show');
+            form.style.display = 'none';
+            
+            setTimeout(() => {
+                form.reset();
+                form.style.display = 'block';
+                successMessage.classList.remove('show');
+            }, 3000);
+            */
+        });
+    </script>
+</body>
+</html>

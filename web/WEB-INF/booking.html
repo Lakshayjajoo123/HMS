@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container {
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            width:400px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input, select, button {
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border-radius:8px;
+        }
+
+        input, select {
+            border:1px solid #ccc;
+        }
+
+        button {
+            border:none;
+            background:#4facfe;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        button:hover {
+            background:#00c6ff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Book Room</h2>
+    <form id="bookingForm" action="bookRoom" method="post">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <select name="room_type" required>
+            <option value="">Select Room</option>
+            <option value="Deluxe">Deluxe - ₹2000</option>
+            <option value="Suite">Suite - ₹4000</option>
+            <option value="Luxury">Luxury - ₹6000</option>
+        </select>
+        <input type="date" id="bookingDate" name="check - in date" placeholder="Check- in date" required>
+        <input type="date" id="bookingDate" name="check - out  date" placeholder="Check- out date" required>
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+<script>
+
+    const bookingDate = document.getElementById("bookingDate");
+    const bookingForm = document.getElementById("bookingForm");
+
+    // Get today's date
+    const today = new Date().toISOString().split("T")[0];
+
+    // Disable past dates
+    bookingDate.min = today;
+
+    // Form validation
+    bookingForm.addEventListener("submit", function(e) {
+
+        if (!bookingDate.value) {
+            alert("Please select booking date.");
+            e.preventDefault();
+            return;
+        }
+
+        if (bookingDate.value < today) {
+            alert("You cannot select a past date.");
+            e.preventDefault();
+            return;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

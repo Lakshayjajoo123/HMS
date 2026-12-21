@@ -1,0 +1,14 @@
+# Compiled & packaged outputs
+build/
+dist/
+*.war
+*.class
+
+# NetBeans local / private metadata
+nbproject/private/
+.netbeans_automatic_build
+.netbeans_update_resources
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
